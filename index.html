@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math for AI — Calculus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-label">Math for AI · Calculus</div>
+  <h1>Calculus<br><span>for Machine Learning</span></h1>
+  <p>The mathematics of change and optimization. Calculus is what makes neural networks learn — every weight update, every gradient, every backpropagation step lives here.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">Derivatives</span>
+    <span class="hero-tag">Gradients</span>
+    <span class="hero-tag">Optimization</span>
+    <span class="hero-tag">Backpropagation</span>
+    <span class="hero-tag">Taylor Series</span>
+    <span class="hero-tag">Critical Points</span>
+  </div>
+  <div class="hero-grid">
+    <div class="hero-stat"><div class="num">20</div><div class="label">Concepts</div></div>
+    <div class="hero-stat"><div class="num">∂</div><div class="label">Partial Deriv.</div></div>
+    <div class="hero-stat"><div class="num">∇</div><div class="label">Gradient</div></div>
+    <div class="hero-stat"><div class="num">★</div><div class="label">ML Focus</div></div>
+  </div>
+</div>
+
+<!-- ══ TOC ══ -->
+<div class="toc-wrap">
+  <ul class="toc">
+    <li><a href="#s1">Why Calculus?</a></li>
+    <li><a href="#s2">Functions</a></li>
+    <li><a href="#s3">Limits</a></li>
+    <li><a href="#s4">Continuity</a></li>
+    <li><a href="#s5">Derivatives</a></li>
+    <li><a href="#s6">Rules</a></li>
+    <li><a href="#s7">Higher-Order</a></li>
+    <li><a href="#s8">Partial</a></li>
+    <li><a href="#s9">Gradients</a></li>
+    <li><a href="#s10">Chain Rule</a></li>
+    <li><a href="#s11">Jacobian/Hessian</a></li>
+    <li><a href="#s12">Critical Points</a></li>
+    <li><a href="#s13">Gradient Descent</a></li>
+    <li><a href="#s14">Convexity</a></li>
+    <li><a href="#s15">Integrals</a></li>
+    <li><a href="#s16">Taylor Series</a></li>
+    <li><a href="#s17">Worked Example</a></li>
+    <li><a href="#s18">ML Table</a></li>
+  </ul>
+</div>
+
+<div class="container">
+
+  <!-- ══ 01 WHY CALCULUS ══ -->
+  <div class="section" id="s1">
+    <div class="section-num">01 · Foundation</div>
+    <h2>Why Calculus for AI?</h2>
+    <p>Every time a neural network learns, calculus runs underneath. The model asks: <em>how wrong am I, and which direction should I move to be less wrong?</em> Calculus answers both questions.</p>
+    <div class="math-block" data-label="Core Loop">Loss = f(weights)
+Goal → minimize Loss
+Tool → Derivatives + Gradients + Optimization</div>
+    <div class="rule-grid">
+      <div class="rule-item"><div class="rule-name">Measure Error</div><div class="rule-math">L = loss(ŷ, y)</div></div>
+      <div class="rule-item"><div class="rule-name">Sensitivity</div><div class="rule-math">∂L/∂wᵢ</div></div>
+      <div class="rule-item"><div class="rule-name">Update Direction</div><div class="rule-math">-∇L</div></div>
+      <div class="rule-item"><div class="rule-name">Converge</div><div class="rule-math">w* = argmin L</div></div>
+    </div>
+  </div>
+
+  <!-- ══ 02 FUNCTIONS ══ -->
+  <div class="section" id="s2">
+    <div class="section-num">02 · Basics</div>
+    <h2>Functions &amp; Graphs</h2>
+    <p>A function maps every input to exactly one output. In ML, functions model the relationship between data and predictions.</p>
+    <div class="math-block" data-label="Definition">y = f(x)
+
+f(x) = x²          → parabola
+f(x) = σ(x)        → sigmoid activation
+f(x) = max(0, x)   → ReLU activation</div>
+    <div class="ai-box">
+      <strong>AI Intuition</strong>
+      Input x → features &nbsp;·&nbsp; Output y → prediction<br>
+      Every neural layer is a composed function: f₃(f₂(f₁(x)))
+    </div>
+    <div class="concept-img">
+      <svg viewBox="0 0 820 200" xmlns="http://www.w3.org/2000/svg">
+        <rect width="820" height="200" fill="#0e0e0e"/>
+        <text x="140" y="24" fill="#555" font-family="JetBrains Mono" font-size="10" text-anchor="middle">f(x) = x²</text>
+        <polyline fill="none" stroke="#c0392b" stroke-width="1.5" points="60,160 75,140 90,120 105,100 120,84 135,68 140,62 155,48 170,36 185,28 200,22"/>
+        <line x1="60" y1="170" x2="210" y2="170" stroke="#333" stroke-width="0.5"/>
+        <line x1="130" y1="20" x2="130" y2="175" stroke="#333" stroke-width="0.5"/>
+        <text x="410" y="24" fill="#555" font-family="JetBrains Mono" font-size="10" text-anchor="middle">σ(x) = 1/(1+e⁻ˣ)</text>
+        <polyline fill="none" stroke="#2c5f8a" stroke-width="1.5" points="310,160 325,158 340,154 355,148 370,138 385,124 400,110 415,96 430,82 445,72 460,62 475,54 490,50"/>
+        <line x1="310" y1="170" x2="500" y2="170" stroke="#333" stroke-width="0.5"/>
+        <line x1="400" y1="20" x2="400" y2="175" stroke="#333" stroke-width="0.5"/>
+        <text x="680" y="24" fill="#555" font-family="JetBrains Mono" font-size="10" text-anchor="middle">ReLU: max(0, x)</text>
+        <polyline fill="none" stroke="#1a7a4a" stroke-width="1.5" points="580,160 610,160 640,160 660,160 670,150 690,130 710,110 730,90 750,70 760,60"/>
+        <line x1="580" y1="170" x2="770" y2="170" stroke="#333" stroke-width="0.5"/>
+        <line x1="650" y1="20" x2="650" y2="175" stroke="#333" stroke-width="0.5"/>
+        <text x="140" y="192" fill="#444" font-family="JetBrains Mono" font-size="9" text-anchor="middle">quadratic</text>
+        <text x="410" y="192" fill="#444" font-family="JetBrains Mono" font-size="9" text-anchor="middle">sigmoid activation</text>
+        <text x="680" y="192" fill="#444" font-family="JetBrains Mono" font-size="9" text-anchor="middle">relu activation</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ══ 03 LIMITS ══ -->
+  <div class="section" id="s3">
+    <div class="section-num">03 · Limits</div>
+    <h2>Limits</h2>
+    <p>A limit describes what value a function approaches as input gets close to a point — even if the function isn't defined there.</p>
+    <div class="formula-card">
+      <div class="fc-label">Definition</div>
+      <div class="fc-math">lim (x → a) f(x) = L</div>
+      <div class="fc-desc">As x gets arbitrarily close to a, f(x) gets arbitrarily close to L</div>
+    </div>
+    <div class="math-block" data-label="Examples">lim (x → 2) x² = 4
+lim (x → 0) sin(x)/x = 1    ← crucial in signal processing
+lim (x → ∞) 1/x = 0</div>
+  </div>
+
+  <!-- ══ 04 CONTINUITY ══ -->
+  <div class="section" id="s4">
+    <div class="section-num">04 · Continuity</div>
+    <h2>Continuity</h2>
+    <p>A function is continuous at x = a if it has no jumps, holes, or breaks. Most loss functions in ML are continuous — gradient descent can work smoothly.</p>
+    <div class="rule-grid">
+      <div class="rule-item"><div class="rule-name">Condition 1</div><div class="rule-math">f(a) exists</div></div>
+      <div class="rule-item"><div class="rule-name">Condition 2</div><div class="rule-math">lim(x→a) f(x) exists</div></div>
+      <div class="rule-item"><div class="rule-name">Condition 3</div><div class="rule-math">Both are equal</div></div>
+      <div class="rule-item"><div class="rule-name">ML Note</div><div class="rule-math">MSE, Cross-entropy ✓</div></div>
+    </div>
+  </div>
+
+  <!-- ══ 05 DERIVATIVES ══ -->
+  <div class="section" id="s5">
+    <div class="section-num">05 · Core Calculus</div>
+    <h2>Derivatives — Intuition</h2>
+    <p>A derivative measures the instantaneous rate of change. Geometrically it's the slope of the tangent line — in ML it tells us how fast the loss changes when we nudge a weight.</p>
+    <div class="formula-card">
+      <div class="fc-label">Formal Definition</div>
+      <div class="fc-math">f'(x) = lim(h→0) [f(x+h) − f(x)] / h</div>
+      <div class="fc-desc">The slope at a single point</div>
+    </div>
+    <div class="math-block" data-label="Example">f(x) = x²
+f'(x) = 2x
+
+At x = 3 → slope = 6   (steep, rising)
+At x = 0 → slope = 0   (flat, minimum!)</div>
+    <div class="concept-img">
+      <svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="820" height="220" fill="#0e0e0e"/>
+        <polyline fill="none" stroke="#333" stroke-width="1" points="100,190 150,160 200,120 250,88 300,62 350,40 380,30 410,25 440,30 470,40 500,62 550,88 600,120 650,160 700,190"/>
+        <line x1="460" y1="0" x2="660" y2="200" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.8"/>
+        <circle cx="560" cy="80" r="5" fill="#c0392b"/>
+        <text x="560" y="64" fill="#c0392b" font-family="JetBrains Mono" font-size="11" text-anchor="middle">f'(x₀) = slope</text>
+        <text x="200" y="12" fill="#555" font-family="JetBrains Mono" font-size="10">f(x) = x²</text>
+        <text x="680" y="160" fill="#c0392b" font-family="JetBrains Mono" font-size="10">tangent line</text>
+        <line x1="100" y1="200" x2="720" y2="200" stroke="#222" stroke-width="0.5"/>
+        <line x1="410" y1="5" x2="410" y2="205" stroke="#222" stroke-width="0.5"/>
+      </svg>
+    </div>
+    <div class="ai-box">
+      <strong>AI Intuition</strong>
+      ∂Loss/∂weight = "if I increase this weight by a tiny amount, how much does the loss change?"<br>
+      Negative derivative → decreasing loss → good direction to move!
+    </div>
+  </div>
+
+  <!-- ══ 06 RULES ══ -->
+  <div class="section" id="s6">
+    <div class="section-num">06 · Differentiation Rules</div>
+    <h2>Rules of Differentiation</h2>
+    <div class="rule-grid">
+      <div class="rule-item"><div class="rule-name">Power Rule</div><div class="rule-math">d/dx xⁿ = n·xⁿ⁻¹</div></div>
+      <div class="rule-item"><div class="rule-name">Constant Rule</div><div class="rule-math">d/dx c = 0</div></div>
+      <div class="rule-item"><div class="rule-name">Sum Rule</div><div class="rule-math">d/dx(f+g) = f'+g'</div></div>
+      <div class="rule-item"><div class="rule-name">Product Rule</div><div class="rule-math">d/dx(fg) = f'g + fg'</div></div>
+      <div class="rule-item"><div class="rule-name">Quotient Rule</div><div class="rule-math">d/dx(f/g) = (f'g−fg')/g²</div></div>
+      <div class="rule-item"><div class="rule-name">Exponential</div><div class="rule-math">d/dx eˣ = eˣ</div></div>
+      <div class="rule-item"><div class="rule-name">Logarithm</div><div class="rule-math">d/dx ln(x) = 1/x</div></div>
+      <div class="rule-item"><div class="rule-name">Sigmoid</div><div class="rule-math">σ'(x) = σ(x)(1−σ(x))</div></div>
+    </div>
+  </div>
+
+  <!-- ══ 07 HIGHER ORDER ══ -->
+  <div class="section" id="s7">
+    <div class="section-num">07 · Higher-Order Derivatives</div>
+    <h2>Higher-Order Derivatives</h2>
+    <p>The second derivative measures curvature — how the slope itself is changing. This lets us classify critical points.</p>
+    <div class="math-block" data-label="Second Derivative Test">f(x) = x²
+f'(x)  = 2x     → first derivative (slope)
+f''(x) = 2      → second derivative (curvature)
+
+f''(x) > 0  →  concave up   →  LOCAL MINIMUM  ✓
+f''(x) < 0  →  concave down →  LOCAL MAXIMUM  ✓
+f''(x) = 0  →  inflection point → inconclusive</div>
+  </div>
+
+  <!-- ══ 08 PARTIAL ══ -->
+  <div class="section" id="s8">
+    <div class="section-num">08 · Multivariable</div>
+    <h2>Partial Derivatives</h2>
+    <p>Neural networks have millions of weights. Partial derivatives let us measure how the loss changes with respect to each individual weight, holding all others constant.</p>
+    <div class="math-block" data-label="Example">f(x, y) = x² + 3xy + y²
+
+∂f/∂x = 2x + 3y   (treat y as constant)
+∂f/∂y = 3x + 2y   (treat x as constant)</div>
+    <div class="ai-box">
+      <strong>AI Intuition</strong>
+      With 1 million weights: compute ∂L/∂w₁, ∂L/∂w₂, …, ∂L/∂w₁₀₀₀₀₀₀<br>
+      Each tells us: "how much does this single weight affect the loss?"
+    </div>
+  </div>
+
+  <!-- ══ 09 GRADIENTS ══ -->
+  <div class="section" id="s9">
+    <div class="section-num">09 · Gradient</div>
+    <h2>Gradients &amp; Directional Derivatives</h2>
+    <p>The gradient packs all partial derivatives into a single vector — pointing in the direction of steepest increase. Negating it gives the direction of steepest descent.</p>
+    <div class="formula-card">
+      <div class="fc-label">Gradient Vector</div>
+      <div class="fc-math">∇f = [∂f/∂x₁, ∂f/∂x₂, …, ∂f/∂xₙ]</div>
+      <div class="fc-desc">A vector in parameter space. Length encodes magnitude of change.</div>
+    </div>
+    <div class="concept-img">
+      <svg viewBox="0 0 820 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrowG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-linecap="round"/>
+          </marker>
+        </defs>
+        <rect width="820" height="200" fill="#0e0e0e"/>
+        <ellipse cx="410" cy="100" rx="300" ry="80" fill="none" stroke="#1a3a1a" stroke-width="0.8"/>
+        <ellipse cx="410" cy="100" rx="220" ry="58" fill="none" stroke="#1a4a1a" stroke-width="0.8"/>
+        <ellipse cx="410" cy="100" rx="140" ry="38" fill="none" stroke="#1a6a1a" stroke-width="0.8"/>
+        <ellipse cx="410" cy="100" rx="70" ry="20" fill="none" stroke="#1a9a1a" stroke-width="0.8"/>
+        <ellipse cx="410" cy="100" rx="24" ry="8" fill="#1a7a4a" opacity="0.3"/>
+        <circle cx="410" cy="100" r="4" fill="#1a7a4a"/>
+        <text x="410" y="86" fill="#1a7a4a" font-family="JetBrains Mono" font-size="10" text-anchor="middle">minimum</text>
+        <line x1="280" y1="85" x2="340" y2="96" stroke="#c0392b" stroke-width="1.2" marker-end="url(#arrowG)"/>
+        <line x1="550" y1="115" x2="480" y2="104" stroke="#c0392b" stroke-width="1.2" marker-end="url(#arrowG)"/>
+        <line x1="410" y1="165" x2="410" y2="130" stroke="#c0392b" stroke-width="1.2" marker-end="url(#arrowG)"/>
+        <line x1="200" y1="100" x2="270" y2="100" stroke="#c0392b" stroke-width="0.8" marker-end="url(#arrowG)" opacity="0.6"/>
+        <line x1="620" y1="100" x2="550" y2="100" stroke="#c0392b" stroke-width="0.8" marker-end="url(#arrowG)" opacity="0.6"/>
+        <text x="180" y="22" fill="#555" font-family="JetBrains Mono" font-size="10">−∇f points toward minimum (gradient descent)</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ══ 10 CHAIN RULE ══ -->
+  <div class="section" id="s10">
+    <div class="section-num">10 · The Key Rule</div>
+    <h2>Chain Rule — Backpropagation Core</h2>
+    <p>The most important rule in deep learning. Backpropagation is nothing more than the chain rule applied repeatedly through each layer.</p>
+    <div class="formula-card">
+      <div class="fc-label">Chain Rule</div>
+      <div class="fc-math">If y = f(g(x)), then dy/dx = f'(g(x)) · g'(x)</div>
+      <div class="fc-desc">Compose derivatives layer by layer, from output back to input</div>
+    </div>
+    <div class="math-block" data-label="Neural Network Backprop">Output: ŷ = f₃(f₂(f₁(x)))
+
+∂L/∂w₁ = ∂L/∂ŷ · ∂ŷ/∂z₃ · ∂z₃/∂z₂ · ∂z₂/∂w₁
+
+Each term: how does this layer's output
+           change w.r.t. the previous layer?</div>
+    <div class="ai-box">
+      <strong>Why This Matters</strong>
+      Without the chain rule, we couldn't train deep networks. It lets us efficiently compute gradients for ALL layers in a single backward pass — O(n) not O(n²).
+    </div>
+  </div>
+
+  <!-- ══ 11 JACOBIAN & HESSIAN ══ -->
+  <div class="section" id="s11">
+    <div class="section-num">11 · Advanced</div>
+    <h2>Jacobian &amp; Hessian</h2>
+    <div class="rule-grid">
+      <div class="rule-item">
+        <div class="rule-name">Jacobian Matrix</div>
+        <div class="rule-math" style="font-size:12px;line-height:1.6">J = ∂(outputs)/∂(inputs)<br>Maps input→output sensitivity<br>Used in: layer Jacobians</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-name">Hessian Matrix</div>
+        <div class="rule-math" style="font-size:12px;line-height:1.6">H = ∂²f/∂xᵢ∂xⱼ<br>Curvature in all directions<br>Used in: Newton's method</div>
+      </div>
+    </div>
+    <div class="math-block" data-label="Hessian Structure">H = ⎡ ∂²f/∂x²    ∂²f/∂x∂y ⎤
+    ⎣ ∂²f/∂y∂x   ∂²f/∂y²  ⎦
+
+det(H) > 0, H₁₁ > 0  →  local minimum
+det(H) > 0, H₁₁ < 0  →  local maximum
+det(H) < 0            →  saddle point</div>
+  </div>
+
+  <!-- ══ 12 CRITICAL POINTS ══ -->
+  <div class="section" id="s12">
+    <div class="section-num">12 · Optimization</div>
+    <h2>Critical Points &amp; Classification</h2>
+    <p>A critical point is any point where the gradient equals zero — the function momentarily "flattens out." The type determines whether it's a minimum, maximum, or saddle.</p>
+    <div class="formula-card">
+      <div class="fc-label">Critical Point Condition</div>
+      <div class="fc-math">∇f = 0  →  f'(x) = 0 for single variable</div>
+      <div class="fc-desc">These are candidates for minima, maxima, and saddle points</div>
+    </div>
+    <div class="cp-types">
+      <div class="cp-type min">
+        <div class="cp-icon">↓</div>
+        <div class="cp-name">Local Minimum</div>
+        <div class="cp-cond">f''(x) > 0<br>f is concave up</div>
+      </div>
+      <div class="cp-type max">
+        <div class="cp-icon">↑</div>
+        <div class="cp-name">Local Maximum</div>
+        <div class="cp-cond">f''(x) < 0<br>f is concave down</div>
+      </div>
+      <div class="cp-type saddle">
+        <div class="cp-icon">⇆</div>
+        <div class="cp-name">Saddle Point</div>
+        <div class="cp-cond">f''(x) = 0 or<br>det(H) &lt; 0</div>
+      </div>
+    </div>
+    <div class="concept-img">
+      <svg viewBox="0 0 820 200" xmlns="http://www.w3.org/2000/svg">
+        <rect width="820" height="200" fill="#0e0e0e"/>
+        <polyline fill="none" stroke="#1a7a4a" stroke-width="1.5" points="40,30 80,120 120,170 160,185 200,170 240,120 280,30"/>
+        <circle cx="160" cy="185" r="5" fill="#1a7a4a"/>
+        <text x="160" y="198" fill="#1a7a4a" font-family="JetBrains Mono" font-size="10" text-anchor="middle">local min</text>
+        <text x="160" y="18" fill="#555" font-family="JetBrains Mono" font-size="10" text-anchor="middle">f''(x) &gt; 0</text>
+        <polyline fill="none" stroke="#c0392b" stroke-width="1.5" points="320,185 360,120 400,60 440,30 480,60 520,120 560,185"/>
+        <circle cx="440" cy="30" r="5" fill="#c0392b"/>
+        <text x="440" y="20" fill="#c0392b" font-family="JetBrains Mono" font-size="10" text-anchor="middle">local max</text>
+        <text x="440" y="198" fill="#555" font-family="JetBrains Mono" font-size="10" text-anchor="middle">f''(x) &lt; 0</text>
+        <path d="M620,180 Q650,130 680,100 Q710,70 740,40" fill="none" stroke="#7b4fa6" stroke-width="1.5"/>
+        <circle cx="680" cy="100" r="5" fill="#7b4fa6"/>
+        <text x="760" y="104" fill="#7b4fa6" font-family="JetBrains Mono" font-size="10">saddle/</text>
+        <text x="760" y="117" fill="#7b4fa6" font-family="JetBrains Mono" font-size="10">inflection</text>
+        <text x="685" y="18" fill="#555" font-family="JetBrains Mono" font-size="10" text-anchor="middle">f''(x) = 0</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ══ 13 GRADIENT DESCENT ══ -->
+  <div class="section" id="s13">
+    <div class="section-num">13 · Training Algorithm</div>
+    <h2>Gradient Descent</h2>
+    <p>The engine of training. We repeatedly step in the direction of the negative gradient, nudging parameters toward a loss minimum.</p>
+    <div class="formula-card">
+      <div class="fc-label">Update Rule</div>
+      <div class="fc-math">θ ← θ − α · ∇L(θ)</div>
+      <div class="fc-desc">θ = parameters &nbsp;·&nbsp; α = learning rate &nbsp;·&nbsp; L = loss function</div>
+    </div>
+    <div class="variant-grid">
+      <div class="variant-card">
+        <div class="vc-icon">B</div>
+        <div class="vc-name">Batch GD</div>
+        <div class="vc-desc">Full dataset per step. Precise but slow.</div>
+      </div>
+      <div class="variant-card">
+        <div class="vc-icon">S</div>
+        <div class="vc-name">SGD</div>
+        <div class="vc-desc">One sample per step. Fast, noisy.</div>
+      </div>
+      <div class="variant-card">
+        <div class="vc-icon">M</div>
+        <div class="vc-name">Mini-Batch</div>
+        <div class="vc-desc">Best of both. Standard in practice.</div>
+      </div>
+    </div>
+    <div class="concept-img">
+      <svg viewBox="0 0 820 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrowGD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-linecap="round"/>
+          </marker>
+        </defs>
+        <rect width="820" height="200" fill="#0e0e0e"/>
+        <ellipse cx="410" cy="105" rx="350" ry="85" fill="none" stroke="#111" stroke-width="1"/>
+        <ellipse cx="410" cy="105" rx="270" ry="64" fill="none" stroke="#141414" stroke-width="1"/>
+        <ellipse cx="410" cy="105" rx="190" ry="46" fill="none" stroke="#171717" stroke-width="1"/>
+        <ellipse cx="410" cy="105" rx="110" ry="28" fill="none" stroke="#1c1c1c" stroke-width="1"/>
+        <ellipse cx="410" cy="105" rx="50" ry="14" fill="none" stroke="#222" stroke-width="1"/>
+        <polyline fill="none" stroke="#c0392b" stroke-width="1.5" stroke-linejoin="round" opacity="0.85" points="160,60 220,75 280,88 330,96 370,101 400,104 410,105"/>
+        <circle cx="160" cy="60" r="4" fill="#c0392b" opacity="0.6"/>
+        <circle cx="220" cy="75" r="4" fill="#c0392b" opacity="0.7"/>
+        <circle cx="280" cy="88" r="4" fill="#c0392b" opacity="0.8"/>
+        <circle cx="330" cy="96" r="4" fill="#c0392b" opacity="0.9"/>
+        <circle cx="370" cy="101" r="4" fill="#c0392b"/>
+        <circle cx="400" cy="104" r="4" fill="#c0392b"/>
+        <circle cx="410" cy="105" r="6" fill="#1a7a4a"/>
+        <text x="140" y="50" fill="#c0392b" font-family="JetBrains Mono" font-size="10">θ₀ start</text>
+        <text x="415" y="92" fill="#1a7a4a" font-family="JetBrains Mono" font-size="10">θ* minimum</text>
+        <text x="30" y="20" fill="#555" font-family="JetBrains Mono" font-size="10">Loss landscape — gradient descent converges toward minimum</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ══ 14 CONVEXITY ══ -->
+  <div class="section" id="s14">
+    <div class="section-num">14 · Convexity</div>
+    <h2>Convexity</h2>
+    <p>A function is convex if the line segment between any two points on the function lies above or on the curve. Convex loss functions have only one minimum — guaranteed to find it.</p>
+    <div class="math-block" data-label="Formal Definition">f is convex ⟺
+f(tx + (1−t)y) ≤ tf(x) + (1−t)f(y)  for all t ∈ [0,1]
+
+Convex examples in ML:
+  MSE = Σ(y − ŷ)²       → convex ✓
+  Cross-entropy loss      → convex ✓
+  Neural network loss     → non-convex (many saddles)</div>
+  </div>
+
+  <!-- ══ 15 INTEGRALS ══ -->
+  <div class="section" id="s15">
+    <div class="section-num">15–17 · Integration</div>
+    <h2>Integrals &amp; Probability</h2>
+    <p>Integration accumulates change — computing areas, total probability, and expectations. In ML, integrals underpin probability distributions and Bayesian inference.</p>
+    <div class="rule-grid">
+      <div class="rule-item"><div class="rule-name">Indefinite</div><div class="rule-math">∫ x² dx = x³/3 + C</div></div>
+      <div class="rule-item"><div class="rule-name">Definite</div><div class="rule-math">∫₀¹ x² dx = 1/3</div></div>
+      <div class="rule-item"><div class="rule-name">Probability</div><div class="rule-math">∫₋∞^∞ p(x) dx = 1</div></div>
+      <div class="rule-item"><div class="rule-name">Expectation</div><div class="rule-math">E[X] = ∫ x·p(x) dx</div></div>
+      <div class="rule-item"><div class="rule-name">Multivariable</div><div class="rule-math">∫∫ f(x,y) dx dy</div></div>
+      <div class="rule-item"><div class="rule-name">Joint Prob</div><div class="rule-math">∫∫ p(x,y) dx dy = 1</div></div>
+    </div>
+  </div>
+
+  <!-- ══ 16 TAYLOR SERIES ══ -->
+  <div class="section" id="s16">
+    <div class="section-num">18 · Approximation</div>
+    <h2>Taylor Series</h2>
+    <p>Taylor series lets us approximate any smooth function as a polynomial around a point — how gradient descent justifies small steps.</p>
+    <div class="math-block" data-label="Taylor Expansion">f(x) ≈ f(a) + f'(a)(x−a) + f''(a)/2!(x−a)² + ...
+
+For loss landscape near θ*:
+L(θ) ≈ L(θ*) + ∇L(θ*)ᵀ(θ−θ*) + ½(θ−θ*)ᵀH(θ−θ*)
+
+Linear term   → gradient direction
+Quadratic term → curvature (Hessian)</div>
+  </div>
+
+  <!-- ══ 17 WORKED EXAMPLE ══ -->
+  <div class="section" id="s17">
+    <div class="section-num">Worked Example</div>
+    <h2>Finding Critical Points of f(x) = x³ − 6x² + 9x + 1</h2>
+    <p>A complete walkthrough: find all critical points, classify each as local maximum, local minimum, or inflection point.</p>
+
+    <div class="example-box">
+      <h3>f(x) = x³ − 6x² + 9x + 1</h3>
+      <div class="ex-subtitle">Step-by-step analysis of critical points, maxima &amp; minima</div>
+      <ol class="step-list">
+        <li>
+          <div class="step-title">Find f'(x) — differentiate</div>
+          <div class="step-body">Apply the power rule to each term:</div>
+          <div class="step-math">f(x)  = x³ − 6x² + 9x + 1
+f'(x) = 3x² − 12x + 9</div>
+        </li>
+        <li>
+          <div class="step-title">Solve f'(x) = 0 — find critical points</div>
+          <div class="step-body">Set the derivative to zero and factor:</div>
+          <div class="step-math">3x² − 12x + 9 = 0
+3(x² − 4x + 3) = 0
+3(x − 1)(x − 3) = 0
+
+∴  x = 1   and   x = 3  ← Critical Points</div>
+        </li>
+        <li>
+          <div class="step-title">Find f''(x) — second derivative</div>
+          <div class="step-body">Differentiate f'(x) to get curvature information:</div>
+          <div class="step-math">f'(x)  = 3x² − 12x + 9
+f''(x) = 6x − 12</div>
+        </li>
+        <li>
+          <div class="step-title">Classify at x = 1</div>
+          <div class="step-body">Evaluate the second derivative at the first critical point:</div>
+          <div class="step-math">f''(1) = 6(1) − 12 = −6 &lt; 0
+
+Since f''(1) &lt; 0  →  CONCAVE DOWN  →  LOCAL MAXIMUM ↑
+
+f(1) = (1)³ − 6(1)² + 9(1) + 1
+     = 1 − 6 + 9 + 1 = 5
+
+∴ Local Maximum at (1, 5)</div>
+        </li>
+        <li>
+          <div class="step-title">Classify at x = 3</div>
+          <div class="step-body">Evaluate the second derivative at the second critical point:</div>
+          <div class="step-math">f''(3) = 6(3) − 12 = 6 &gt; 0
+
+Since f''(3) &gt; 0  →  CONCAVE UP  →  LOCAL MINIMUM ↓
+
+f(3) = (3)³ − 6(3)² + 9(3) + 1
+     = 27 − 54 + 27 + 1 = 1
+
+∴ Local Minimum at (3, 1)</div>
+        </li>
+      </ol>
+      <div class="result-row">
+        <div class="result-card local-max">
+          <div class="rc-label">Local Maximum</div>
+          <div class="rc-val">x = 1,  f(1) = 5</div>
+        </div>
+        <div class="result-card local-min">
+          <div class="rc-label">Local Minimum</div>
+          <div class="rc-val">x = 3,  f(3) = 1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px;">
+        Graph of f(x) = x³ − 6x² + 9x + 1
+      </div>
+      <div style="position:relative;width:100%;height:300px;">
+        <canvas id="criticalChart" role="img" aria-label="Graph of f(x) = x cubed minus 6x squared plus 9x plus 1, showing local maximum at x=1 and local minimum at x=3"></canvas>
+      </div>
+      <div style="display:flex;gap:20px;margin-top:12px;font-size:12px;font-family:'JetBrains Mono',monospace;">
+        <span style="display:flex;align-items:center;gap:6px;"><span style="width:24px;height:2px;background:#2c5f8a;display:inline-block;border-radius:2px;"></span>f(x)</span>
+        <span style="display:flex;align-items:center;gap:6px;"><span style="width:24px;height:2px;background:#888;display:inline-block;border-radius:2px;border-top:1px dashed #888;"></span>f'(x)</span>
+        <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:50%;background:#c0392b;display:inline-block;"></span>Local max (1, 5)</span>
+        <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:50%;background:#1a7a4a;display:inline-block;"></span>Local min (3, 1)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 18 ML TABLE ══ -->
+  <div class="section" id="s18">
+    <div class="section-num">19 · Summary</div>
+    <h2>Calculus in Machine Learning</h2>
+    <table class="ml-table">
+      <thead>
+        <tr><th>Concept</th><th>ML Application</th><th>Example</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="concept">Derivatives</td><td>Loss sensitivity</td><td>∂L/∂w for each weight</td></tr>
+        <tr><td class="concept">Gradients</td><td>Weight update direction</td><td>∇L used in optimizer</td></tr>
+        <tr><td class="concept">Chain Rule</td><td>Backpropagation</td><td>Compose gradients layer by layer</td></tr>
+        <tr><td class="concept">Partial Derivatives</td><td>Multi-weight sensitivity</td><td>∂L/∂wᵢ for 1M weights</td></tr>
+        <tr><td class="concept">Hessian</td><td>Second-order optimization</td><td>Newton's method, Adam</td></tr>
+        <tr><td class="concept">Critical Points</td><td>Loss landscape navigation</td><td>Minima, saddle detection</td></tr>
+        <tr><td class="concept">Integrals</td><td>Probability &amp; expectation</td><td>p(x), E[X], KL divergence</td></tr>
+        <tr><td class="concept">Taylor Series</td><td>Approximation &amp; analysis</td><td>Quadratic approx of loss</td></tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:32px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px;">Summary cheat sheet</div>
+    <div class="cheat-grid">
+      <div class="cheat-item"><div class="cheat-icon">∂</div><div class="cheat-content"><div class="cheat-title">Derivatives</div><div class="cheat-desc">How fast loss changes w.r.t. a weight</div></div></div>
+      <div class="cheat-item"><div class="cheat-icon">∇</div><div class="cheat-content"><div class="cheat-title">Gradients</div><div class="cheat-desc">Direction to move parameters in weight space</div></div></div>
+      <div class="cheat-item"><div class="cheat-icon">⛓</div><div class="cheat-content"><div class="cheat-title">Chain Rule</div><div class="cheat-desc">Learning in every layer of a deep network</div></div></div>
+      <div class="cheat-item"><div class="cheat-icon">★</div><div class="cheat-content"><div class="cheat-title">Critical Points</div><div class="cheat-desc">Where gradient = 0; classify as min/max/saddle</div></div></div>
+      <div class="cheat-item"><div class="cheat-icon">∫</div><div class="cheat-content"><div class="cheat-title">Integrals</div><div class="cheat-desc">Probability distributions &amp; expectations</div></div></div>
+      <div class="cheat-item"><div class="cheat-icon">~</div><div class="cheat-content"><div class="cheat-title">Taylor Series</div><div class="cheat-desc">Local polynomial approximation of loss</div></div></div>
+    </div>
+
+    <div style="margin-top:40px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px;">Next steps</div>
+    <div class="next-grid">
+      <div class="next-card"><div class="nc-icon">📐</div><div class="nc-title">Probability &amp; Statistics</div><div class="nc-sub">Distributions, Bayes, MLE</div></div>
+      <div class="next-card"><div class="nc-icon">🧠</div><div class="nc-title">Optimization Algorithms</div><div class="nc-sub">Adam, RMSProp, momentum</div></div>
+      <div class="next-card"><div class="nc-icon">💻</div><div class="nc-title">Implement in Code</div><div class="nc-sub">NumPy, PyTorch, TensorFlow</div></div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ══ FOOTER ══ -->
+<div class="footer">
+  <div>If Linear Algebra builds the model, Calculus teaches it how to learn.</div>
+  <div style="margin-top:8px;color:#333;">Math for AI · Calculus · All 20 Concepts</div>
+  <br>
+  <span class="built-tag">
+    MADE BY&nbsp;
+    <a
+      class="author-link"
+      href="https://github.com/sayan629"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Visit Sayan's GitHub"
+    >
+      <svg class="gh-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+      </svg>SAYAN
+    </a>
+  </span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="chart.js"></script>
+</body>
+</html>
